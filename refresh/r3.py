@@ -8,20 +8,14 @@ class Complaint:
     text: str
 
     def is_large(self) -> bool:
-        if(self.amount>=50000):
-            return True
-        return False
-    
+        return self.amount >= 50_000
+
 def large_ones(items: list[Complaint]) -> list[Complaint]:
-    largeItems = []
-    for item in items:
-        if(item.is_large()):
-            largeItems.append(item)
-    return largeItems
+    return [c for c in items if c.is_large()]
 
 
-complaint1 = Complaint(1,"Debit",50000,"Trasactaion delayed")
-complaint2 = Complaint(2,"NFT",5000,"Reciepient bank did not respond")
+complaint1 = Complaint(1,"Debit",50000,"Transactaion delayed")
+complaint2 = Complaint(2,"NEFT",5000,"Receipient bank did not respond")
 complaint3 = Complaint(3,"Credit",150000,"server error")
 complaint4 = Complaint(4,"UPI",70000,"Trasactaion failed")
 
